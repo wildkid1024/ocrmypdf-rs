@@ -1,0 +1,76 @@
+[package]
+name = "ocrmypdf-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Rust implementation of OCRmyPDF - adds OCR text layer to scanned PDF files"
+license = "MPL-2.0"
+repository = "https://github.com/yourusername/ocrmypdf-rs"
+keywords = ["ocr", "pdf", "tesseract", "ghostscript", "pdfa"]
+categories = ["command-line-utilities", "text-processing"]
+
+[dependencies]
+# CLI argument parsing
+clap = { version = "4.4", features = ["derive"] }
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# PDF processing
+lopdf = "0.32"
+pdf-extract = "0.7"
+
+# DOCX processing
+docx-rs = "0.4"
+
+# Image processing
+image = "0.24"
+# imageproc = "0.23"  # Requires leptonica, optional for advanced features
+
+# OCR - using command line tesseract directly (tesseract crate requires leptonica)
+# tesseract = "0.8"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Parallel processing
+rayon = "1.8"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# File system utilities
+tempfile = "3.9"
+walkdir = "2.4"
+
+# Progress bar
+indicatif = "0.17"
+
+# UUID for temporary file naming
+uuid = { version = "1.6", features = ["v4"] }
+
+# Version checking
+semver = "1.0"
+
+# Process execution
+which = "5.0"
+
+[dev-dependencies]
+criterion = "0.5"
+tempfile = "3.9"
+
+[[bin]]
+name = "ocrmypdf"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
